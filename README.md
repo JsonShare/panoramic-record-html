@@ -83,8 +83,10 @@ python3 tests/run_mutants.py                     # 30 个缺陷注入用例
 panoramic-record-html/
 ├── SKILL.md                     # 技能入口：工作流、槽位口径、常见失败模式
 ├── README.md  README.en.md  CHANGELOG.md  LICENSE
-├── index.html                   # GitHub Pages 单页主页
-├── docs/screenshots/            # README 与主页用截图（虚构示例）
+├── docs/                        # GitHub Pages 站点根目录
+│   ├── index.html               # 单页主页
+│   ├── panoramic-record-template.html   # 完整示例预览（模板副本）
+│   └── screenshots/             # README 与主页用截图（虚构示例）
 ├── assets/
 │   ├── panoramic-record-template.html   # 单文件模板（含虚构示例病例）
 │   └── organ-anchors.json               # 31 个器官在男女示意图上的锚点坐标

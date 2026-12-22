@@ -78,8 +78,10 @@ python3 tests/make_case.py && python3 tests/run_mutants.py
 panoramic-record-html/
 ├── SKILL.md                 # workflow, slot rules, failure modes
 ├── README.md  README.en.md  CHANGELOG.md  LICENSE
-├── index.html               # GitHub Pages landing page
-├── docs/screenshots/
+├── docs/                    # GitHub Pages site root
+│   ├── index.html           # landing page
+│   ├── panoramic-record-template.html   # full demo preview (template copy)
+│   └── screenshots/
 ├── assets/                  # template + organ-anchors.json
 ├── references/              # content-map, design-system, checklist
 ├── scripts/                 # place_pins.py, check_output.py
