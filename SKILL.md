@@ -1,5 +1,14 @@
 ---
 name: panoramic-record-html
+version: 1.17.0
+display_name: 智能全景病历
+display_name_en: Panoramic Medical Record
+description_zh: >-
+  把病例资料做成单个可直接打开的全景病历 HTML 页面：健康概览、全病程时间轴、指标趋势三个视图共用一套设计令牌，版式与交互由内置单文件模板复用。
+  适用于出院记录、入院记录、病程记录、化验单、影像或病理报告、用药清单、病历摘要等资料，生成病历页、患者全景页、病程时间轴、肿瘤患者概览或 MDT 资料页，也适用于对已有病历页做改造、重排、改配色或补数据。
+description_en: >-
+  Turn clinical case materials into a single self-contained HTML panoramic medical record page with three views — health overview, full-course timeline, and metric trends — sharing one design token system and a reusable built-in template.
+  Use for discharge summaries, admission or progress notes, lab, imaging or pathology reports, and medication lists when producing a medical record page, patient overview, disease timeline, oncology summary, or MDT material page; also applies to redesigning, restyling, or completing existing record pages.
 description: >-
   把病例资料做成单个可直接打开的全景病历 HTML 页面：健康概览、全病程时间轴、指标趋势
   三个视图共用一套设计令牌，版式与交互由内置单文件模板复用。
