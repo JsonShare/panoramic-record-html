@@ -6,6 +6,8 @@
 
 `MIT` · `Python 3.9+（仅标准库）` · `单文件输出` · `亮/暗双主题` · `响应式`
 
+在线主页：[jsonshare.github.io/panoramic-record-html](https://jsonshare.github.io/panoramic-record-html/)
+
 ## 截图
 
 健康概览的抬头：姓名、性别年龄、状态标签、主诊断、分期与治疗线、一句话现状。
@@ -81,7 +83,8 @@ python3 tests/run_mutants.py                     # 30 个缺陷注入用例
 panoramic-record-html/
 ├── SKILL.md                     # 技能入口：工作流、槽位口径、常见失败模式
 ├── README.md  README.en.md  CHANGELOG.md  LICENSE
-├── docs/screenshots/            # README 用截图（虚构示例）
+├── index.html                   # GitHub Pages 单页主页
+├── docs/screenshots/            # README 与主页用截图（虚构示例）
 ├── assets/
 │   ├── panoramic-record-template.html   # 单文件模板（含虚构示例病例）
 │   └── organ-anchors.json               # 31 个器官在男女示意图上的锚点坐标

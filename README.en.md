@@ -6,6 +6,8 @@ A portable Skill (SKILL.md layout) that works with Claude Code / Claude Desktop,
 
 `MIT` · `Python 3.9+ (stdlib only)` · `single HTML` · `light/dark` · `responsive`
 
+Landing page: [jsonshare.github.io/panoramic-record-html](https://jsonshare.github.io/panoramic-record-html/)
+
 ## Screenshots
 
 ![Patient header](docs/screenshots/01-hero.png)
@@ -76,6 +78,7 @@ python3 tests/make_case.py && python3 tests/run_mutants.py
 panoramic-record-html/
 ├── SKILL.md                 # workflow, slot rules, failure modes
 ├── README.md  README.en.md  CHANGELOG.md  LICENSE
+├── index.html               # GitHub Pages landing page
 ├── docs/screenshots/
 ├── assets/                  # template + organ-anchors.json
 ├── references/              # content-map, design-system, checklist
