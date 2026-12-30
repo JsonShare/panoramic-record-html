@@ -9,7 +9,7 @@
 | 标题 | `<title>` | `全景病历 · <姓名或代号> · <科室>` |
 | 语言 | `<html lang>` | `zh-CN` |
 | 主题 | `<html data-theme>` | 默认 `light`；脚本读 `localStorage['panoramic-record-theme']` |
-| 页脚 | `footer.foot` | 居中一句统一说明：`本内容基于 <N> 份数据整理而成，时间范围为 <起> 至 <止>；内容由 AI 生成，请仔细甄别。`。N = 检验项数 + 影像次数，起止 = 页面最早与最晚事件。页面上不再出现数据源、记录数、生成时间等元信息行 |
+| 页脚 | `footer.foot` | 居中一句：`内容由 AI 生成，请仔细鉴别。`。不写数据份数、时间范围、生成时间与版本号；时间口径落在时间轴条目、文书元信息与病情摘要里 |
 
 ### 导航计数 `.tablist`
 
@@ -38,7 +38,7 @@
 | 性别 | `.figure-card[data-sex]` | `male` / `female`，必须与患者性别一致；图片按性别+主题四选一显示，其余隐藏 |
 | 图片 | `.bmap--male/.bmap--female` × `.bmap--light/.bmap--dark` | 模板已内联四张（男性 380×998、女性 380×1021），不要改尺寸比例 |
 | 针点 | `.pin` | 内联 `--x` / `--y` 百分比（相对图片框），取器官中心；点用 `--accent` 实心 |
-| 名称 | `.pin-lb` | 贴在点旁的病灶名称气泡：白底、1px 橙边、12px 圆角、橙红字 13px；≤40 字，多行用 `<br>`；默认右出，`data-side="left"` 左出 |
+| 名称 | `.pin-lb` | 贴在点旁的病灶名称气泡：白底、1px 橙边、12px 圆角、橙红字 13px；短药丸标签——优先单行 ≤18 字（部位/病灶名 + 关键尺寸），最长 40 字，多行用 `<br>`；完整描述放风险卡与解读；默认右出，`data-side="left"` 左出 |
 | 计数 | `figure` 的 `aria-label` | 「人体病灶示意图 · 共 N 处 · 示意图不替代影像报告」，N 与针点数一致；**图下不放任何可见文字** |
 
 针点写法：
@@ -50,22 +50,25 @@
 </span>
 ```
 
-器官锚点：31 个器官的坐标、别名与默认标签方位都维护在 `assets/organ-anchors.json`（坐标已按现有男女两张图逐点复核：脑、小脑、甲状腺、乳腺、结肠、子宫、胆囊等位置在复核中修正过）。**不要手算百分比**，用脚本：
+器官锚点：38 个锚点（实体器官 + 腋窝/锁骨上/颈部/肺门纵隔/腹股沟五组淋巴结分站）的坐标、别名与默认标签方位都维护在 `assets/organ-anchors.json`（坐标已按现有男女两张底图在像素坐标系逐点复核）。**不要手算百分比**，用脚本：
 
 ```bash
 python3 scripts/place_pins.py --list                    # 查 key 与坐标
 python3 scripts/place_pins.py --list --sex female
 python3 scripts/place_pins.py --file 全景病历-XXX.html --sex female \
-    --pin 胃:胃窦腺癌 --pin 肝右叶:"肝右叶转移<br>42×31 mm"
+    --pin 胃:胃窦腺癌 --pin 肝右叶:"肝右叶转移<br>42×31 mm" \
+    --pin axilla_l:"左腋窝淋巴结<br>13-14 mm"
 ```
+
+淋巴结按分站和左右侧选 key：腋窝 `axilla_r/axilla_l`、锁骨上 `supraclav_r/supraclav_l`、颈部 `lymph_neck`、肺门纵隔 `hilum`、腹股沟 `inguinal_r/inguinal_l`；不要用 `hilum` 代指腋窝等外周淋巴结，也不要用裸词「淋巴结」匹配（已从 `hilum` 别名移除）。
 
 `--pin` 接受 key（`stomach`）、中文名（`胃`）或别名（`胃窦`、`肝右叶`）；脚本会写 `data-organ`、取锚点坐标、生成 `.pin-lb` 名称气泡，并把 `figure` 的 `aria-label` 里「共 N 处」改成实际条数；旧页面残留的图例与说明会被清掉。锚点里没有的部位写 `data-organ="custom"` 并自定坐标，校验器只查范围不再对锚点。
 
-常用 key：`brain` 脑、`cerebellum` 小脑、`thyroid` 甲状腺、`lymph_neck` 颈部淋巴结、`lung_r`/`lung_l` 左右肺、`hilum` 肺门、`pleura_r`/`pleura_l` 胸膜、`heart` 心脏、`liver` 肝、`gallbladder` 胆囊、`stomach` 胃、`spleen` 脾、`pancreas` 胰腺、`kidney_r`/`kidney_l` 肾、`colon_asc`/`colon_trans`/`colon_desc` 结肠、`rectum` 直肠、`bladder` 膀胱、`prostate` 前列腺、`uterus` 子宫、`ovary_r`/`ovary_l` 卵巢、`breast_r`/`breast_l` 乳腺、`bone_pelvis` 骨盆、`spine` 脊柱。
+常用 key：`brain` 脑、`cerebellum` 小脑、`thyroid` 甲状腺、`lymph_neck` 颈部淋巴结、`supraclav_r`/`supraclav_l` 锁骨上淋巴结、`axilla_r`/`axilla_l` 腋窝淋巴结、`lung_r`/`lung_l` 左右肺、`hilum` 肺门/纵隔淋巴结、`pleura_r`/`pleura_l` 胸膜、`heart` 心脏、`breast_r`/`breast_l` 乳腺、`liver` 肝右叶/弥漫肝、`liver_left` 肝左叶(S2/S3)、`gallbladder` 胆囊、`stomach` 胃、`spleen` 脾、`pancreas` 胰腺、`kidney_r`/`kidney_l` 肾、`colon_asc`/`colon_trans`/`colon_desc` 结肠、`inguinal_r`/`inguinal_l` 腹股沟淋巴结、`rectum` 直肠、`bladder` 膀胱、`prostate` 前列腺、`uterus` 子宫、`ovary_r`/`ovary_l` 卵巢、`bone_pelvis` 骨盆、`spine` 脊柱。
 
-标注不超过 4 处；多于 4 处合并同器官（如「右肺下叶 + 纵隔淋巴结」）。
+标注不超过 4 处；多于 4 处合并同器官或删减次要病灶（如「右肺下叶 + 纵隔淋巴结」）；同侧相邻点位（如腋窝与乳腺）标签要短，避免气泡压盖。
 
-布局口径：健康概览 `.split` 是两列——左列人体图卡 440px、右列三张风险卡；≤1024 回单列。图宽 220px（≤680 时 200px），名称气泡贴在点旁，模板的 `fitPins()` 会按卡片实际盒子把气泡收回边界内，因此窄列也能显示名称，不需要图例兜底。
+布局口径：健康概览 `.split` 是两列——左列人体图卡 440px、右列三张风险卡；≤1024 回单列。图宽 220px（≤680 时 200px），名称气泡贴在点旁，模板的 `fitPins()` 会按卡片实际盒子把气泡收回边界内，`resolvePinLabels()` 还会让同侧相邻气泡纵向让位（针点坐标不动），因此窄列也能显示名称，不需要图例兜底；让位只是安全网，标签过长仍会脱离针点，短标签优先。
 
 ## 2 · 健康概览 `#view-overview`
 
@@ -73,7 +76,7 @@ python3 scripts/place_pins.py --file 全景病历-XXX.html --sex female \
 
 - 图：`.bmap` 的 `src` 是内联 `data:image/png`，按 `data-sex` × 主题四选一。
 - 名称与计数按 1.1 节口径：气泡 `.pin-lb` 贴在图上，图下不放任何文字。
-- 非胸部病例：删除整个 `.figure-card`，把 `.split` 的 `grid-template-columns` 改成 `minmax(0,1fr)`（模板没有 `split--single` 这个类）。
+- 人体图取舍：影像/病理/出院诊断中有可定位到锚点器官的实体病灶（原发灶、转移灶、占位、淋巴结、积液等）且性别已知时保留图卡并打点，不要因资料以化验单/文本为主就删图；只有纯化验/功能检查、病灶无法映射到任何锚点、或性别未知且无法确定底图时，才删除整个 `.figure-card`，把 `.split` 的 `grid-template-columns` 改成 `minmax(0,1fr)`（模板没有 `split--single` 这个类）。
 
 ### 2.2 风险卡 `.risk`（3 张）
 
@@ -133,5 +136,7 @@ python3 scripts/place_pins.py --file 全景病历-XXX.html --sex female \
 - 图表由脚本绘制，数据在 `var SERIES = [` 数组里，每项：
   - `t` 指标名、`sub` 中文名、`u` 单位、`ref:[下限,上限]`、`refLabel` 参考文案、`last` 最新值、`pts:[['MM-DD',值], ...]`
   - 只有 1 个时间点的指标不要放进来；`wide:true` 表示独占整行。
+  - 同一指标跨文书的历史数值先召回（含缩写与影像报告病史段引用值），单位仅大小写/记法不同先归一（`ng/ml`=`ng/mL`、`g/l`=`g/L`）；量纲或方法学不同且无换算系数时不要连成一条线。
+  - 恰好 2 个点也可成图，横轴只显示首、尾标签；不要使用旧模板 `[0, 2, lastIdx]` 的固定下标（2 点时越界导致整图不渲染）。
 - 标题行只保留「色带为参考范围」这条图例说明，不写「N 项 · M 个时间点」。
 - 趋势判读 `#h-tr`：3 条 `.rd`，按「肿瘤负荷 / 炎症 / 骨髓抑制」或病例实际维度写，每条给方向与下一步，不要下疗效结论。

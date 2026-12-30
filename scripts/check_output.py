@@ -295,6 +295,17 @@ STATIC_SENTENCES = {
 STATIC_PREFIXES = ("病灶按解剖部位标注", "人体病灶示意图", "本内容基于")
 
 
+def check_chart_script(html: str) -> None:
+    # 旧版横轴标签固定取下标 [0, 2, lastIdx]：序列恰好 2 点时 s.pts[2] 为
+    # undefined，绘图末尾抛 TypeError，SVG 挂不上画布（校验器不执行 JS，
+    # 只能用模式守卫防止回归）。
+    if re.search(r"\[\s*0\s*,\s*2\s*,\s*lastIdx\s*\]\.forEach", html):
+        fail(
+            "趋势图横轴标签仍用 [0, 2, lastIdx]：恰好 2 个时间点时 s.pts[2] 越界，"
+            "整张趋势图渲染失败"
+        )
+
+
 def check_singletons(html: str) -> None:
     """页面级唯一元素与标签色域。这类问题肉眼扫不出来，但会直接毁掉语义。"""
     for cls, label in (("p-name", "患者姓名"), ("dx-name", "主诊断")):
@@ -481,6 +492,11 @@ def check_bodymap(html: str) -> None:
     if not pins:
         fail("人体图没有任何病灶标注（.pin）")
         return
+    if "resolvePinLabels" not in html:
+        fail(
+            "人体图气泡缺少同侧防重叠逻辑 resolvePinLabels：模板脚本已升级，"
+            "请用最新母版重新生成，不要沿用旧 HTML 骨架"
+        )
     anchors = _load_anchors()
     sex_key = sex.group(1) if sex else ""
     for i, (attrs, body) in enumerate(pins, 1):
@@ -547,6 +563,7 @@ def main() -> int:
     check_counts(html)
     check_tab_counts(html)
     check_series(html)
+    check_chart_script(html)
     check_components(html)
     check_singletons(html)
     check_empty_sections(html)
